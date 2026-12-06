@@ -1,15 +1,15 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="香港城市大学（东莞）2026级数据科学理学硕士 Semester A 选课与排课辅助工具">
-<title>CityU DG DS 选课助手 · 2026/27 Semester A</title>
+<meta name="description" content="香港城市大学（东莞）2026级数据科学理学硕士选课与排课辅助工具">
+<title>CityU DG DS 选课助手 · 2026/27 Semester B</title>
 <link rel="stylesheet" href="assets/styles.css">
 </head><body>
 
 <header class="site-header">
   <a class="brand" href="index.html" aria-label="CityU DG DS 选课助手首页">
     <img class="brand-mark" src="assets/logo.png" alt="DS 选课助手 Logo">
-    <span><strong>DS 选课助手</strong><small>香港城市大学（东莞） · 2026/27 Semester A</small></span>
+    <span><strong>DS 选课助手</strong><small>香港城市大学（东莞） · <span id="active-semester">2026/27 Semester B</span></small></span>
   </a>
   <nav class="main-nav">
     <a class="active" href="index.html">排课台</a>
@@ -26,10 +26,14 @@
     <div class="intro-stats">
       <div><strong>45</strong><span>毕业总学分</span></div>
       <div><strong>33</strong><span>Year 1 目标</span></div>
-      <div><strong>16/17</strong><span>Sem A 建议</span></div>
+      <div id="semester-a-target"><strong>16/17</strong><span>Sem A 建议</span></div>
     </div>
   </section>
 
+  <nav class="filter-row" aria-label="切换学期">
+    <a class="pill" id="term-b" href="index.html?term=B">Semester B</a>
+    <a class="pill" id="term-a" href="index.html?term=A">Semester A</a>
+  </nav>
   <div id="registration-state" class="registration-strip"></div>
 
   <section class="planner-shell">
@@ -72,14 +76,14 @@
     <div class="timetable-panel">
       <div class="toolbar">
         <div>
-          <span class="eyebrow">MY SEMESTER A</span><h2>我的课表</h2>
+          <span class="eyebrow" id="timetable-term">MY SEMESTER B</span><h2>我的课表</h2>
           <div class="credit-summary">
-            <span>核心 <strong id="core-credit">0</strong>/9</span>
-            <span>选修 <strong id="elec-credit">0</strong>/6</span>
-            <span>思政 <strong id="ur-credit">0</strong>/1 门</span>
-            <span>总计 <strong id="total-credit">0</strong>/16–17 CUs</span>
+            <span>核心 <strong id="core-credit">0</strong><span data-sem-a>/9</span></span>
+            <span>选修 <strong id="elec-credit">0</strong><span data-sem-a>/6</span></span>
+            <span>思政 <strong id="ur-credit">0</strong><span data-sem-a>/1</span> 门</span>
+            <span>总计 <strong id="total-credit">0</strong><span data-sem-a>/16–17</span> CUs</span>
           </div>
-          <div class="progress"><span id="credit-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100"></span></div>
+          <div class="progress" data-sem-a><span id="credit-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100"></span></div>
         </div>
         <div class="toolbar-actions">
           <span id="conflict-status" class="conflict-status is-clear">暂无已知冲突</span>
@@ -106,11 +110,11 @@
       </div>
       <div id="unscheduled" class="unscheduled"></div>
       <div id="rule-checks" class="rules-panel"></div>
-      <p class="muted-note">提示：数据科学优化（DSC6011）与动态规划与强化学习（DSC6007）在 Week 1 因开学典礼临时调整至周六（分别为上午、下午），Week 2–13 恢复周三正常时段。</p>
+      <p class="muted-note" data-sem-a>提示：数据科学优化（DSC6011）与动态规划与强化学习（DSC6007）在 Week 1 因开学典礼临时调整至周六（分别为上午、下午），Week 2–13 恢复周三正常时段。</p>
     </div>
   </section>
 </main>
-<footer class="site-footer"><span>资料快照：2026-08-26 · 非官方辅助工具；最终以 SIS / ARRO / 任课教师通知为准。</span></footer>
+<footer class="site-footer"><span>Semester B SIS 班次采集于 2026-12-07 · 非官方辅助工具；最终以 SIS / ARRO / 任课教师通知为准。</span></footer>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script src="assets/data.js"></script><script src="assets/shared.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="assets/supabase.js"></script>

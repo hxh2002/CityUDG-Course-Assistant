@@ -9,6 +9,315 @@ window.DS_ASSISTANT_DATA = {
     "dataAsOf": "2026-08-26",
     "version": "1.0.0"
   },
+  "semesterB": {
+    "registrationNote": "ARRO 校历列示：2026 年 12 月 7–12 日选课；个人开放时段以 SIS 为准。",
+    "calendarUrl": "https://arro.cityu-dg.edu.cn/quick-access/academic-calendar/",
+    "studyLoad": {"min": 6, "max": 17},
+    "offerings": {
+      "DSC6001": {
+        "offered": true,
+        "planningEligible": true,
+        "instructor": "Dr. FABIAN SII LIANG YII",
+        "sources": ["SIS 2026/27 Semester B（2026-12-07 采集）"],
+        "defaultSection": "1385",
+        "sections": [
+          {
+            "id": "1385", "label": "Lecture 1385", "instructor": "Dr. FABIAN SII LIANG YII",
+            "meetings": [
+              {
+                "type": "Lecture", "day": "T", "start": "14:00", "end": "16:50", "room": "Lecture Theater AC5-416", "instructor": "Dr. FABIAN SII LIANG YII",
+                "dates": ["2027-01-12", "2027-01-19", "2027-01-26", "2027-02-23", "2027-03-02", "2027-03-09", "2027-03-16", "2027-03-23", "2027-03-30", "2027-04-06", "2027-04-13", "2027-04-20", "2027-04-27"],
+                "weeks": "01/12–04/27（13 次）"
+              }
+            ]
+          }
+        ]
+      },
+      "DSC6009": {
+        "offered": true,
+        "planningEligible": true,
+        "instructor": "柯庆(KE QING)",
+        "sources": ["SIS 2026/27 Semester B（2026-12-07 采集）"],
+        "defaultSection": "1386",
+        "sections": [
+          {
+            "id": "1386", "label": "Lecture 1386 + Tutorial 1387", "instructor": "柯庆(KE QING)",
+            "meetings": [
+              {
+                "type": "Lecture", "day": "F", "start": "14:00", "end": "15:50", "room": "Lecture Theater AC5-418", "instructor": "柯庆(KE QING)",
+                "dates": ["2027-01-15", "2027-01-22", "2027-01-29", "2027-02-26", "2027-03-05", "2027-03-12", "2027-03-19", "2027-03-26", "2027-04-02", "2027-04-09", "2027-04-16", "2027-04-23", "2027-04-30"],
+                "weeks": "01/15–04/30（13 次）"
+              },
+              {
+                "type": "Tutorial", "day": "F", "start": "16:00", "end": "16:50", "room": "Lecture Theater AC5-418", "instructor": "柯庆(KE QING)",
+                "dates": ["2027-01-15", "2027-01-22", "2027-01-29", "2027-02-26", "2027-03-05", "2027-03-12", "2027-03-19", "2027-03-26", "2027-04-02", "2027-04-09", "2027-04-16", "2027-04-23", "2027-04-30"],
+                "weeks": "01/15–04/30（13 次）"
+              }
+            ]
+          }
+        ]
+      },
+      "DSC6016": {
+        "offered": true,
+        "planningEligible": true,
+        "instructor": "谭博文(TAN BOWEN)",
+        "sources": ["SIS 2026/27 Semester B（2026-12-07 采集）"],
+        "defaultSection": "1388",
+        "sections": [
+          {
+            "id": "1388", "label": "Lecture 1388 + Tutorial 1389", "instructor": "谭博文(TAN BOWEN)",
+            "meetings": [
+              {
+                "type": "Lecture", "day": "M", "start": "08:30", "end": "10:20", "room": "Lecture Theater AC5-415", "instructor": "谭博文(TAN BOWEN)",
+                "dates": ["2027-01-11", "2027-01-18", "2027-01-25", "2027-02-22", "2027-03-01", "2027-03-08", "2027-03-15", "2027-03-22", "2027-03-29", "2027-04-12", "2027-04-19", "2027-04-26"],
+                "weeks": "01/11–04/26（12 次）"
+              },
+              {
+                "type": "Tutorial", "day": "M", "start": "10:30", "end": "11:20", "room": "Lecture Theater AC5-415", "instructor": "谭博文(TAN BOWEN)",
+                "dates": ["2027-01-11", "2027-01-18", "2027-01-25", "2027-02-22", "2027-03-01", "2027-03-08", "2027-03-15", "2027-03-22", "2027-03-29", "2027-04-12", "2027-04-19", "2027-04-26"],
+                "weeks": "01/11–04/26（12 次）"
+              },
+              {
+                "type": "Lecture", "day": "R", "start": "08:30", "end": "10:20", "room": "Lecture Theater AC5-415", "instructor": "谭博文(TAN BOWEN)",
+                "dates": ["2027-05-06"],
+                "weeks": "05/06"
+              },
+              {
+                "type": "Tutorial", "day": "R", "start": "10:30", "end": "11:20", "room": "Lecture Theater AC5-415", "instructor": "谭博文(TAN BOWEN)",
+                "dates": ["2027-05-06"],
+                "weeks": "05/06"
+              }
+            ]
+          }
+        ]
+      },
+      "DSC6018": {
+        "offered": true,
+        "planningEligible": true,
+        "instructor": "Dr. FABIAN SII LIANG YII",
+        "sources": ["SIS 2026/27 Semester B（2026-12-07 采集）"],
+        "defaultSection": "1330",
+        "sections": [
+          {
+            "id": "1330", "label": "Lecture 1330 + Tutorial 1331", "instructor": "Dr. FABIAN SII LIANG YII",
+            "meetings": [
+              {
+                "type": "Lecture", "day": "T", "start": "08:30", "end": "11:20", "room": "Lecture Theater AC5-418", "instructor": "Dr. FABIAN SII LIANG YII",
+                "dates": ["2027-01-12", "2027-01-19", "2027-01-26", "2027-03-02", "2027-03-09", "2027-03-16", "2027-03-30", "2027-04-06", "2027-04-13", "2027-04-27"],
+                "weeks": "01/12–04/27（10 次）"
+              },
+              {
+                "type": "Tutorial", "day": "T", "start": "08:30", "end": "11:20", "room": "Computer Lab AC1-201", "instructor": "Dr. FABIAN SII LIANG YII",
+                "dates": ["2027-02-23", "2027-03-23", "2027-04-20"],
+                "weeks": "02/23–04/20（3 次）"
+              }
+            ]
+          }
+        ]
+      },
+      "DSC8007": {
+        "offered": true,
+        "planningEligible": true,
+        "instructor": "黄志安(HUANG ZHIAN)",
+        "sources": ["SIS 2026/27 Semester B（2026-12-07 采集）"],
+        "defaultSection": "1390",
+        "sections": [
+          {
+            "id": "1390", "label": "Lecture 1390", "instructor": "黄志安(HUANG ZHIAN)",
+            "meetings": [
+              {
+                "type": "Lecture", "day": "W", "start": "14:00", "end": "16:50", "room": "Lecture Theater AC5-418", "instructor": "黄志安(HUANG ZHIAN)",
+                "dates": ["2027-01-13", "2027-01-20", "2027-01-27", "2027-02-24", "2027-03-03", "2027-03-10", "2027-03-17", "2027-03-24", "2027-03-31", "2027-04-07", "2027-04-14", "2027-04-21", "2027-04-28"],
+                "weeks": "01/13–04/28（13 次）"
+              }
+            ]
+          }
+        ]
+      },
+      "DSC8009": {
+        "offered": true,
+        "planningEligible": true,
+        "instructor": "Dr. COLLIN JOSEPH SAKAL",
+        "sources": ["SIS 2026/27 Semester B（2026-12-07 采集）"],
+        "defaultSection": "1391",
+        "sections": [
+          {
+            "id": "1391", "label": "Lecture 1391", "instructor": "Dr. COLLIN JOSEPH SAKAL",
+            "meetings": [
+              {
+                "type": "Lecture", "day": "R", "start": "08:30", "end": "11:20", "room": "Lecture Theater AC5-418", "instructor": "Dr. COLLIN JOSEPH SAKAL",
+                "dates": ["2027-01-14", "2027-01-21", "2027-01-28", "2027-02-25", "2027-03-04", "2027-03-11", "2027-03-18", "2027-03-25", "2027-04-01", "2027-04-08", "2027-04-15", "2027-04-22", "2027-04-29"],
+                "weeks": "01/14–04/29（13 次）"
+              }
+            ]
+          }
+        ]
+      },
+      "DSC8013": {
+        "offered": true,
+        "planningEligible": true,
+        "instructor": "Dr. COLLIN JOSEPH SAKAL",
+        "sources": ["SIS 2026/27 Semester B（2026-12-07 采集）"],
+        "defaultSection": "1392",
+        "sections": [
+          {
+            "id": "1392", "label": "Lecture 1392 + Tutorial 1393", "instructor": "Dr. COLLIN JOSEPH SAKAL",
+            "meetings": [
+              {
+                "type": "Lecture", "day": "W", "start": "08:30", "end": "10:20", "room": "Lecture Theater AC5-418", "instructor": "Dr. COLLIN JOSEPH SAKAL",
+                "dates": ["2027-01-13", "2027-01-20", "2027-01-27", "2027-02-24", "2027-03-03", "2027-03-10", "2027-03-17", "2027-03-24", "2027-03-31", "2027-04-07", "2027-04-14", "2027-04-21", "2027-04-28"],
+                "weeks": "01/13–04/28（13 次）"
+              },
+              {
+                "type": "Tutorial", "day": "W", "start": "10:30", "end": "11:20", "room": "Lecture Theater AC5-418", "instructor": "Dr. COLLIN JOSEPH SAKAL",
+                "dates": ["2027-01-13", "2027-01-20", "2027-01-27", "2027-02-24", "2027-03-03", "2027-03-10", "2027-03-17", "2027-03-24", "2027-03-31", "2027-04-07", "2027-04-14", "2027-04-21", "2027-04-28"],
+                "weeks": "01/13–04/28（13 次）"
+              }
+            ]
+          }
+        ]
+      },
+      "IP5901": {
+        "offered": true,
+        "planningEligible": true,
+        "instructor": "马荣真(MA RONGZHEN)",
+        "sources": ["SIS 2026/27 Semester B（2026-12-07 采集）"],
+        "defaultSection": "1203",
+        "sections": [
+          {
+            "id": "1203", "label": "Lecture 1203", "instructor": "马荣真(MA RONGZHEN)",
+            "meetings": [
+              {
+                "type": "Lecture", "day": "W", "start": "18:30", "end": "20:20", "room": "Lecture Theater AC5-416", "instructor": "马荣真(MA RONGZHEN)",
+                "dates": ["2027-01-13", "2027-01-20", "2027-01-27", "2027-02-24", "2027-03-03", "2027-03-10", "2027-03-17", "2027-03-24", "2027-03-31", "2027-04-07", "2027-04-14", "2027-04-21"],
+                "weeks": "01/13–04/21（12 次）"
+              }
+            ]
+          }
+        ]
+      },
+      "IP5902": {
+        "offered": true,
+        "planningEligible": true,
+        "instructor": "杜楠楠(DU NANNAN)、王志庆(WANG ZHIQING)",
+        "sources": ["SIS 2026/27 Semester B（2026-12-07 采集）"],
+        "defaultSection": "1204",
+        "sections": [
+          {
+            "id": "1204", "label": "Lecture 1204", "instructor": "杜楠楠(DU NANNAN)",
+            "meetings": [
+              {
+                "type": "Lecture", "day": "W", "start": "18:30", "end": "20:20", "room": "Lecture Hall LIB-101", "instructor": "杜楠楠(DU NANNAN)",
+                "dates": ["2027-01-13", "2027-01-20", "2027-01-27", "2027-02-24", "2027-03-03", "2027-03-10", "2027-03-17", "2027-03-24", "2027-03-31"],
+                "weeks": "01/13–03/31（9 次）"
+              }
+            ]
+          },
+          {
+            "id": "1205", "label": "Lecture 1205", "instructor": "杜楠楠(DU NANNAN)",
+            "meetings": [
+              {
+                "type": "Lecture", "day": "W", "start": "10:30", "end": "12:20", "room": "Lecture Hall LIB-101", "instructor": "杜楠楠(DU NANNAN)",
+                "dates": ["2027-01-13", "2027-01-20", "2027-01-27", "2027-02-24", "2027-03-03", "2027-03-10", "2027-03-17", "2027-03-24", "2027-03-31"],
+                "weeks": "01/13–03/31（9 次）"
+              }
+            ]
+          },
+          {
+            "id": "1206", "label": "Lecture 1206", "instructor": "杜楠楠(DU NANNAN)",
+            "meetings": [
+              {
+                "type": "Lecture", "day": "R", "start": "18:30", "end": "20:20", "room": "Lecture Hall LIB-101", "instructor": "杜楠楠(DU NANNAN)",
+                "dates": ["2027-01-14", "2027-01-21", "2027-01-28", "2027-02-25", "2027-03-04", "2027-03-11", "2027-03-18", "2027-03-25", "2027-04-01"],
+                "weeks": "01/14–04/01（9 次）"
+              }
+            ]
+          },
+          {
+            "id": "1207", "label": "Lecture 1207", "instructor": "王志庆(WANG ZHIQING)",
+            "meetings": [
+              {
+                "type": "Lecture", "day": "R", "start": "18:30", "end": "20:20", "room": "Lecture Theater AC5-417", "instructor": "王志庆(WANG ZHIQING)",
+                "dates": ["2027-01-14", "2027-01-21", "2027-01-28", "2027-02-25", "2027-03-04", "2027-03-11", "2027-03-18", "2027-03-25", "2027-04-01"],
+                "weeks": "01/14–04/01（9 次）"
+              }
+            ]
+          },
+          {
+            "id": "1208", "label": "Lecture 1208", "instructor": "王志庆(WANG ZHIQING)",
+            "meetings": [
+              {
+                "type": "Lecture", "day": "W", "start": "18:30", "end": "20:20", "room": "Lecture Theater AC5-417", "instructor": "王志庆(WANG ZHIQING)",
+                "dates": ["2027-01-13", "2027-01-20", "2027-01-27", "2027-02-24", "2027-03-03", "2027-03-10", "2027-03-17", "2027-03-24", "2027-03-31"],
+                "weeks": "01/13–03/31（9 次）"
+              }
+            ]
+          },
+          {
+            "id": "1209", "label": "Lecture 1209", "instructor": "王志庆(WANG ZHIQING)",
+            "meetings": [
+              {
+                "type": "Lecture", "day": "T", "start": "10:30", "end": "12:20", "room": "Lecture Hall LIB-101", "instructor": "王志庆(WANG ZHIQING)",
+                "dates": ["2027-01-12", "2027-01-19", "2027-01-26", "2027-02-23", "2027-03-02", "2027-03-09", "2027-03-16", "2027-03-23", "2027-03-30"],
+                "weeks": "01/12–03/30（9 次）"
+              }
+            ]
+          }
+        ]
+      },
+      "IP5903": {
+        "offered": true,
+        "planningEligible": true,
+        "instructor": "刘祎(LIU YI)、高健康(GAO JIANKANG)",
+        "sources": ["SIS 2026/27 Semester B（2026-12-07 采集）"],
+        "defaultSection": "1210",
+        "sections": [
+          {
+            "id": "1210", "label": "Lecture 1210", "instructor": "高健康(GAO JIANKANG)",
+            "meetings": [
+              {
+                "type": "Lecture", "day": "F", "start": "18:30", "end": "20:20", "room": "Lecture Theater AC5-317", "instructor": "高健康(GAO JIANKANG)",
+                "range": "01/13–04/02",
+                "dates": ["2027-01-15", "2027-01-22", "2027-01-29", "2027-02-05", "2027-02-12", "2027-02-19", "2027-02-26", "2027-03-05", "2027-03-12", "2027-03-19", "2027-03-26", "2027-04-02"],
+                "weeks": "01/13–04/02（SIS 区间，每周五）"
+              }
+            ]
+          },
+          {
+            "id": "1211", "label": "Lecture 1211", "instructor": "刘祎(LIU YI)",
+            "meetings": [
+              {
+                "type": "Lecture", "day": "R", "start": "18:30", "end": "20:20", "room": "Lecture Theater AC5-514", "instructor": "刘祎(LIU YI)",
+                "dates": ["2027-01-14", "2027-01-21", "2027-01-28", "2027-02-25", "2027-03-04", "2027-03-11", "2027-03-18", "2027-03-25", "2027-04-01"],
+                "weeks": "01/14–04/01（9 次）"
+              }
+            ]
+          },
+          {
+            "id": "1212", "label": "Lecture 1212", "instructor": "刘祎(LIU YI)",
+            "meetings": [
+              {
+                "type": "Lecture", "day": "W", "start": "18:30", "end": "20:20", "room": "Lecture Theater AC5-316", "instructor": "刘祎(LIU YI)",
+                "dates": ["2027-01-13", "2027-01-20", "2027-01-27", "2027-02-24", "2027-03-03", "2027-03-10", "2027-03-17", "2027-03-24", "2027-03-31"],
+                "weeks": "01/13–03/31（9 次）"
+              }
+            ]
+          },
+          {
+            "id": "1213", "label": "Lecture 1213", "instructor": "高健康(GAO JIANKANG)",
+            "meetings": [
+              {
+                "type": "Lecture", "day": "W", "start": "18:30", "end": "20:20", "room": "Lecture Theater AC5-317", "instructor": "高健康(GAO JIANKANG)",
+                "range": "01/13–03/31",
+                "dates": ["2027-01-13", "2027-01-20", "2027-01-27", "2027-02-03", "2027-02-10", "2027-02-17", "2027-02-24", "2027-03-03", "2027-03-10", "2027-03-17", "2027-03-24", "2027-03-31"],
+                "weeks": "01/13–03/31（SIS 区间，每周三）"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
   "registration": [
     {
       "key": "preview",
@@ -47,7 +356,6 @@ window.DS_ASSISTANT_DATA = {
       "elective": 18
     },
     "year2Target": 12,
-    "griiMajorPrerequisite": 27,
     "semATarget": {
       "core": 9,
       "elective": 6,
@@ -57,6 +365,34 @@ window.DS_ASSISTANT_DATA = {
       "urNote": "思政选 IP5902/IP5903（1 CU）合计 16 CUs；选 IP5901（2 CUs）合计 17 CUs。"
     },
     "semesterLoad": "Semester A/B 一般 6–17 CUs；Summer Term 0–7 CUs，超限需书面审批。"
+  },
+  "curriculum": {
+    "cohort": "2026 Cohort",
+    "updatedOn": "2026-11-12",
+    "aims": "培养能在组织决策中应用数据科学进行知识发现和传播的高层次数据分析人才，帮助从业者提升技术管理与开发能力，并支持具有相关定量背景的学生转型。",
+    "learningOutcomes": [
+      "掌握并应用数据科学相关的科学与工程知识。",
+      "运用理论和跨学科方法管理、挖掘和分析数据。",
+      "运用计算工具与数据思维解决复杂问题。",
+      "持续学习新技术与新理念。",
+      "以书面、口头和可视化方式有效表达，并在多元团队中协作。"
+    ],
+    "accreditation": "无专业或法定机构认证。",
+    "changeNotice": "课程和培养方案可能更新。",
+    "ur": {"required": ["IP5901"], "chooseOne": ["IP5902", "IP5903"]},
+    "core": ["DSC5001", "DSC5002", "DSC5003", "DSC6001"],
+    "electives": [
+      "CS5285", "CS5487", "CS6290", "CS6493", "DSC6003", "DSC6004", "DSC6007", "DSC6008",
+      "DSC6009", "DSC6011", "DSC6012", "DSC6013", "DSC6014", "DSC6015", "DSC6016", "DSC6018",
+      "DSC6019", "DSC8007", "DSC8008", "DSC8009", "DSC8011", "DSC8013", "DSC8014", "DSC8016"
+    ],
+    "electiveRule": {"minCityUHKCourses": 4, "note": "官网未提供具体课号对应关系，不据课号推断；请向项目方确认。"},
+    "grii": {
+      "courses": ["DSC6006DG", "RP6002", "ITP6001", "ITP6002", "INP6001"],
+      "maxCredits": 12,
+      "rules": ["仅适用于研二。", "超过最低 6 CUs 的部分可抵扣 24 CUs 选修要求。", "同一学期，研究、实习、创新三类中仅可选一种。"],
+      "exchange": {"course": "DSC6002", "replaces": "RP6002", "note": "在 CityU(HK) 交换期间修读，所得学分等量替换高级研究学分，不计入 GPA。"}
+    }
   },
   "year2Plans": [
     [
@@ -91,9 +427,9 @@ window.DS_ASSISTANT_DATA = {
     ],
     [
       "Plan F",
-      "学位论文（DSC6006DG Dissertation）+ 创新/实习/2门选修",
+      "学位论文（DSC6006DG Dissertation）+ 选修课 6 CUs",
       "6 + 6",
-      "论文从 Summer Term 持续至 Sem A"
+      "旧班会组合中与创新或实习搭配的选项未获新版官网确认；论文按官网规则可作为替代。"
     ]
   ],
   "academicRules": {
@@ -915,8 +1251,8 @@ window.DS_ASSISTANT_DATA = {
     },
     {
       "code": "CS5285",
-      "zh": "电子商务信息安全",
-      "en": "Information Security for eCommerce",
+      "zh": "网络安全导论",
+      "en": "Introduction to Cybersecurity",
       "credits": 3,
       "category": "elective",
       "offeredSemA": false,
@@ -936,7 +1272,8 @@ window.DS_ASSISTANT_DATA = {
       "category": "elective",
       "offeredSemA": false,
       "planningEligible": false,
-      "prerequisites": "Pre-requisite(s): CS3334 Data Structures AND (MA2176 Basic Calculus and Linear Algebra 或 MA2170 Linear Algebra & Multi-variable Calculus 或 MA2172 Applied Statistics for Sciences & Engineering)。",
+      "prerequisite": "CS3334 Data Structures，且须修读下列任一门：MA2176 Basic Calculus and Linear Algebra、MA2170 Linear Algebra & Multi-variable Calculus、MA2172 Applied Statistics for Sciences & Engineering。",
+      "prerequisites": "CS3334 Data Structures，且须修读下列任一门：MA2176 Basic Calculus and Linear Algebra、MA2170 Linear Algebra & Multi-variable Calculus、MA2172 Applied Statistics for Sciences & Engineering。",
       "sections": [],
       "sources": [
         "CIR / 项目网页截图"
@@ -951,7 +1288,8 @@ window.DS_ASSISTANT_DATA = {
       "category": "elective",
       "offeredSemA": false,
       "planningEligible": false,
-      "prerequisites": "Pre-requisite: CS5285 Information Security for eCommerce",
+      "prerequisite": "CS5285 Introduction to Cybersecurity",
+      "prerequisites": "CS5285 Introduction to Cybersecurity",
       "sections": [],
       "sources": [
         "CIR / 项目网页截图"
@@ -966,7 +1304,8 @@ window.DS_ASSISTANT_DATA = {
       "category": "elective",
       "offeredSemA": false,
       "planningEligible": false,
-      "prerequisites": "Pre-requisite(s): CS5286 Algorithms and Techniques for Web Searching 或 CS5487 Machine Learning: Principles and Practice 或 CS5489 Machine Learning: Algorithms and Applications 或 CS5491 Artificial Intelligence（四选一）。",
+      "prerequisite": "以下任一门：CS5481 Data Engineering、CS5487 Machine Learning: Principles and Practice、CS5489 Machine Learning: Algorithms and Applications、CS5491 Artificial Intelligence、DSC5001、DSC6001 或 DSC8007。",
+      "prerequisites": "以下任一门：CS5481 Data Engineering、CS5487 Machine Learning: Principles and Practice、CS5489 Machine Learning: Algorithms and Applications、CS5491 Artificial Intelligence、DSC5001、DSC6001 或 DSC8007。",
       "sections": [],
       "sources": [
         "CIR / 项目网页截图"
@@ -975,8 +1314,8 @@ window.DS_ASSISTANT_DATA = {
     },
     {
       "code": "DSC6008",
-      "zh": "实验设计与回归",
-      "en": "Experimental Design and Regression",
+      "zh": "实验设计",
+      "en": "Design of Experiments",
       "credits": 3,
       "category": "elective",
       "offeredSemA": false,
@@ -996,7 +1335,8 @@ window.DS_ASSISTANT_DATA = {
       "category": "elective",
       "offeredSemA": false,
       "planningEligible": false,
-      "prerequisites": "Pre-requisite: DSC5001 Statistical Machine Learning I",
+      "prerequisite": "DSC5001 Statistical Machine Learning I",
+      "prerequisites": "DSC5001 Statistical Machine Learning I",
       "sections": [],
       "sources": [
         "CIR / 项目网页截图"
@@ -1101,7 +1441,8 @@ window.DS_ASSISTANT_DATA = {
       "category": "elective",
       "offeredSemA": false,
       "planningEligible": false,
-      "prerequisites": "Pre-requisite: DSC5001 Statistical Machine Learning I",
+      "prerequisite": "DSC5001 Statistical Machine Learning I",
+      "prerequisites": "DSC5001 Statistical Machine Learning I",
       "sections": [],
       "sources": [
         "CIR / 项目网页截图"
@@ -1146,7 +1487,8 @@ window.DS_ASSISTANT_DATA = {
       "category": "elective",
       "offeredSemA": false,
       "planningEligible": false,
-      "prerequisites": "未标注",
+      "precursor": "基本机器学习知识",
+      "prerequisites": "建议预备知识（Precursor）：基本机器学习知识，非硬性先修。",
       "sections": [],
       "sources": [
         "CIR / 项目网页截图"
@@ -1156,7 +1498,7 @@ window.DS_ASSISTANT_DATA = {
     {
       "code": "DSC8013",
       "zh": "分类数据分析的统计方法",
-      "en": "Statistical Methods in Categorical Data Analysis",
+      "en": "Statistical Methods for Categorical Data Analysis",
       "credits": 3,
       "category": "elective",
       "offeredSemA": false,
@@ -1206,12 +1548,10 @@ window.DS_ASSISTANT_DATA = {
       "category": "grii",
       "offeredSemA": false,
       "planningEligible": false,
-      "prerequisites": "至少已获得 27 个 major credits；达到 Year 2 standing。",
-      "requirement": "Summer Term 开放注册，持续 Summer Term + Sem A；与 RP6002 互斥。",
+      "prerequisites": "GRII 仅适用于研二。",
+      "requirement": "Summer Term 注册，跨 Summer Term 与 Sem A；与 RP6002 互斥。不选高级研究、实习或创新项目时，可用学位论文作为替代，最多计 6 CUs。",
       "sections": [],
-      "sources": [
-        "CIR / 入学班会 PPT"
-      ]
+      "sources": ["2026 Cohort 官网培养方案（2026-11-12）"]
     },
     {
       "code": "RP6002",
@@ -1221,12 +1561,10 @@ window.DS_ASSISTANT_DATA = {
       "category": "grii",
       "offeredSemA": false,
       "planningEligible": false,
-      "prerequisites": "至少已获得 27 个 major credits；达到 Year 2 standing；GPA ≥ 3.3；低于 3.3 需导师推荐信。",
-      "requirement": "Sem A 开放注册，持续 Sem A + Sem B；与 DSC6006DG 互斥。",
+      "prerequisites": "GRII 仅适用于研二。",
+      "requirement": "Sem A 注册，跨 Sem A 与 Sem B；与 DSC6006DG 互斥。",
       "sections": [],
-      "sources": [
-        "CIR / 入学班会 PPT"
-      ]
+      "sources": ["2026 Cohort 官网培养方案（2026-11-12）"]
     },
     {
       "code": "ITP6001",
@@ -1236,12 +1574,10 @@ window.DS_ASSISTANT_DATA = {
       "category": "grii",
       "offeredSemA": false,
       "planningEligible": false,
-      "prerequisites": "至少已获得 27 个 major credits；达到 Year 2 standing。",
-      "requirement": "Sem A 开放注册。",
+      "prerequisites": "GRII 仅适用于研二。",
+      "requirement": "Sem A 注册。",
       "sections": [],
-      "sources": [
-        "CIR / 入学班会 PPT"
-      ]
+      "sources": ["2026 Cohort 官网培养方案（2026-11-12）"]
     },
     {
       "code": "ITP6002",
@@ -1251,12 +1587,10 @@ window.DS_ASSISTANT_DATA = {
       "category": "grii",
       "offeredSemA": false,
       "planningEligible": false,
-      "prerequisites": "至少已获得 27 个 major credits；达到 Year 2 standing。",
-      "requirement": "Sem B 开放注册。",
+      "prerequisites": "GRII 仅适用于研二。",
+      "requirement": "Sem B 注册。",
       "sections": [],
-      "sources": [
-        "CIR / 入学班会 PPT"
-      ]
+      "sources": ["2026 Cohort 官网培养方案（2026-11-12）"]
     },
     {
       "code": "INP6001",
@@ -1266,12 +1600,22 @@ window.DS_ASSISTANT_DATA = {
       "category": "grii",
       "offeredSemA": false,
       "planningEligible": false,
-      "prerequisites": "至少已获得 27 个 major credits；达到 Year 2 standing。",
-      "requirement": "Sem A / Sem B 开放注册。",
+      "prerequisites": "GRII 仅适用于研二。",
+      "requirement": "Sem A 或 Sem B 注册。",
       "sections": [],
-      "sources": [
-        "CIR / 入学班会 PPT"
-      ]
+      "sources": ["2026 Cohort 官网培养方案（2026-11-12）"]
+    },
+    {
+      "code": "DSC6002",
+      "zh": "数据科学研究项目",
+      "en": "Research Projects for Data Science",
+      "credits": 3,
+      "category": "grii",
+      "offeredSemA": false,
+      "planningEligible": false,
+      "requirement": "CityU(HK) 交换课程；所得学分等量替换 RP6002 学分，不计入 GPA。",
+      "sections": [],
+      "sources": ["CityU(HK) 2026/27 研究生课程目录 · DSC6002"]
     }
   ]
 };

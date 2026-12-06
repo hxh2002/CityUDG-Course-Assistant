@@ -2,7 +2,29 @@
 (function () {
   "use strict";
   const DATA = window.DS_ASSISTANT_DATA;
-  const STORAGE_KEY = "cityudg-ds-planner-v1";
+  const params = new URLSearchParams(window.location.search);
+  const term = params.get("term") === "B" ? "B" : params.get("term") === "A" ? "A" :
+    window.location.pathname.endsWith("course.html") ? "A" : "B";
+  const isB = term === "B";
+  const semester = `2026/27 Semester ${term}`;
+  const STORAGE_KEY = isB ? "cityudg-ds-planner-2026-27-B" : "cityudg-ds-planner-v1";
+  const offerings = DATA.semesterB.offerings;
+  const courses = isB ? DATA.courses.map(c => {
+    const offering = Object.hasOwn(offerings,c.code) ? offerings[c.code] : null;
+    return {...c, offeredSemA:undefined, instructor:undefined, sections:[], defaultSection:undefined,
+      requirement:undefined, notes:[], sources:[], textbooks:[], ...offering,
+      offered:offering?.offered ?? "unknown", planningEligible:offering?.offered === true && offering.planningEligible !== false,
+      scheduleUnknown:!offering?.sections?.some(s=>(s.meetings||[]).length)};
+  }).concat(Object.entries(offerings).filter(([code])=>!DATA.courses.some(c=>c.code===code)).map(([code,offering])=>({
+    ...offering, code, planningEligible:offering.offered === true && offering.planningEligible !== false,
+    scheduleUnknown:!offering.sections?.some(s=>(s.meetings||[]).length)
+  }))) : DATA.courses;
+
+  const plannerUrl = `index.html?term=${term}`;
+  const courseUrl = code => `course.html?c=${encodeURIComponent(code)}&term=${term}`;
+  const offeredStatus = c => isB ? c.offered : c.offeredSemA;
+  const canPlan = c => !!c?.planningEligible;
+  const instructorFor = (c,s,m) => m?.instructor || s?.instructor || c.instructor || "";
   const DAY_NAMES = {M:"周一",T:"周二",W:"周三",R:"周四",F:"周五",S:"周六",U:"周日"};
   const CAT_NAMES = {core:"核心",elective:"选修",ur:"思政 / UR",grii:"研究·实习·创新",public:"公共课"};
   const CAT_CREDIT_KEYS = {core:"core",elective:"elective",ur:"ur",grii:"grii",public:"public"};
@@ -16,12 +38,13 @@
     return `${c.zh}（${c.code} ${c.en}）`;
   }
   function courseByCode(code) {
-    return DATA.courses.find(c => c.code === code);
+    return courses.find(c => c.code === code);
   }
   function getSelections() {
     try {
       const v = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
-      return v && typeof v === "object" ? v : {};
+      if(!v || typeof v !== "object" || Array.isArray(v)) return {};
+      return Object.fromEntries(Object.entries(v).filter(([code])=>canPlan(courseByCode(code))));
     } catch (_) { return {}; }
   }
   function saveSelections(v) {
@@ -39,9 +62,9 @@
   }
   function setCourse(code, sectionId) {
     const c = courseByCode(code);
-    if (!c || !c.planningEligible) return;
+    if (!canPlan(c)) return;
     const selections = getSelections();
-    selections[code] = {sectionId: sectionId || defaultSection(c)};
+    selections[code] = {sectionId: c.sections?.some(s=>s.id===sectionId) ? sectionId : defaultSection(c)};
     saveSelections(selections);
   }
   function removeCourse(code) {
@@ -87,7 +110,10 @@
       for(let j=i+1;j<meetings.length;j++){
         const a=meetings[i],b=meetings[j];
         if(a.code===b.code || a.day!==b.day) continue;
-        if(!weeksOverlap(a.weeks,b.weeks)) continue;
+        if (a.dates?.length && b.dates?.length) {
+          if (!a.dates.some(date => b.dates.includes(date))) continue;
+        } else if (!isB && !weeksOverlap(a.weeks,b.weeks)) continue;
+        if (!a.start || !a.end || !b.start || !b.end) continue;
         const overlap=Math.max(minutes(a.start),minutes(b.start)) < Math.min(minutes(a.end),minutes(b.end));
         if(overlap) out.push([a,b]);
       }
@@ -108,6 +134,19 @@
   function ruleChecks(selections) {
     const checks=[];
     const stats=selectionStats(selections);
+    if (isB) {
+      const {min,max}=DATA.semesterB.studyLoad;
+      const ok=stats.total>=min && stats.total<=max;
+      const duplicateUr=selections.IP5902 && selections.IP5903;
+      return [
+        {level:ok?"ok":stats.total>max?"danger":"info",title:"Semester B 修读学分",text:`当前规划 ${stats.total} CUs（不含公共课）；研究生一般修读 ${min}–${max} CUs，超出范围须事先获批。个人要求以 SIS 与教务通知为准。`},
+        {level:duplicateUr?"warn":"info",title:"思政 / UR",text:duplicateUr?"IP5902 和 IP5903 是二选一，请只保留其中一门。":"毕业须完成 IP5901 及 IP5902/IP5903 二选一；请按 SIS 学业进度核对已完成课程。"},
+        ...Object.keys(selections).map(courseByCode).filter(c=>c?.prerequisite).map(c=>({
+          level:"info",title:`${c.code} 先修要求`,text:`${c.prerequisite} 本工具不读取修课记录，请在 SIS 核对。`
+        })),
+        conflictCheck(selections)
+      ];
+    }
     const required=["DSC5001","DSC5002","DSC5003"];
     const missing=required.filter(c=>!selections[c]);
     checks.push({
@@ -159,17 +198,23 @@
         ? `已规划 ${stats.public} CU 公共课（不计入 DS 学分，自由选修）。`
         : "英语（EN1002P）与体育（PE5911/PE6911）不计入 DS 学分，完全自由选修。"
     });
+    checks.push(conflictCheck(selections));
+    return checks;
+  }
+  function conflictCheck(selections) {
     const conf=conflicts(selections);
-    checks.push({
+    if(isB && !Object.entries(selections).some(([code,sel])=>selectedSection(courseByCode(code),sel)?.meetings?.length)) {
+      return {ok:false,level:"info",title:"时间冲突",text:"没有已选的班次时段，暂时无法检查冲突。"};
+    }
+    return {
       ok:conf.length===0, level:conf.length?"danger":"ok",
       title:"时间冲突",
       text:conf.length ? `检测到 ${conf.length} 处重叠，请调整并行班或课程。` : "当前已知课表时段无冲突；时段未公布的课程不参与自动判断。"
-    });
-    return checks;
+    };
   }
   function offeredBadge(c) {
-    if(c.offeredSemA===true) return '<span class="badge offered">Sem A</span>';
-    if(c.offeredSemA==="unknown") return '<span class="badge pending">SIS 待确认</span>';
+    if(offeredStatus(c)===true) return `<span class="badge offered">Sem ${term}</span>`;
+    if(offeredStatus(c)==="unknown") return '<span class="badge pending">SIS 待确认</span>';
     return '<span class="badge muted">非本学期开课清单</span>';
   }
   function categoryBadge(c) {
@@ -178,7 +223,7 @@
   function scheduleText(c, sel) {
     const s=selectedSection(c,sel);
     if(!s) return c.scheduleUnknown ? "时段待 SIS 确认" : "暂无本学期时段";
-    return (s.meetings||[]).map(m=>`${DAY_NAMES[m.day]||m.day} ${m.start}–${m.end}`).join(" / ");
+    return (s.meetings||[]).map(m=>`${DAY_NAMES[m.day]||m.day} ${m.start}–${m.end}${isB && m.weeks ? `（${m.weeks}）` : ""}`).join(" / ");
   }
   function showToast(msg) {
     const el=document.getElementById("toast"); if(!el)return;
@@ -198,7 +243,8 @@
     return new Intl.DateTimeFormat("zh-CN",{timeZone:"Asia/Shanghai",month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit",hour12:false}).format(d);
   }
   window.DSA={
-    DATA,DAY_NAMES,CAT_NAMES,esc,displayName,courseByCode,getSelections,saveSelections,
+    DATA,term,isB,semester,courses,plannerUrl,courseUrl,offeredStatus,canPlan,instructorFor,
+    DAY_NAMES,CAT_NAMES,esc,displayName,courseByCode,getSelections,saveSelections,
     defaultSection,selectedSection,setCourse,removeCourse,toggleCourse,minutes,conflicts,
     selectionStats,ruleChecks,offeredBadge,categoryBadge,scheduleText,
     showToast,registrationState,formatCNDate

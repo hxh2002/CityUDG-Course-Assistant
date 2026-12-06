@@ -22,9 +22,17 @@
   const list=$("#course-list");
   const selectedList=$("#selected-list");
 
+  const hasBOfferings=A.isB && Object.keys(D.semesterB.offerings).length>0;
+
   function isPlannerVisible(c){
-    if(viewMode==="semester") return c.planningEligible && (c.offeredSemA===true || c.offeredSemA==="unknown");
-    return true;
+    if(viewMode!=="semester") return true;
+    const offered=A.offeredStatus(c);
+    return A.canPlan(c) && (offered===true || (!A.isB && offered==="unknown"));
+  }
+  function cardInstructor(c,sel){
+    const section=A.selectedSection(c,sel);
+    const names=[...new Set((section?.meetings||[]).map(m=>A.instructorFor(c,section,m)).filter(Boolean))];
+    return names.join(" / ") || A.instructorFor(c,section);
   }
   function hasDay(c,d){
     if(d==="all")return true;
@@ -33,7 +41,7 @@
   }
   function filteredCourses(){
     const q=search.toLowerCase().trim();
-    return D.courses.filter(c=>{
+    return A.courses.filter(c=>{
       if(!isPlannerVisible(c))return false;
       if(category!=="all" && c.category!==category)return false;
       if(!hasDay(c,day))return false;
@@ -42,19 +50,30 @@
     }).sort((a,b)=>{
       const order={core:0,elective:1,ur:2,grii:3};
       if((order[a.category]??9)!==(order[b.category]??9))return (order[a.category]??9)-(order[b.category]??9);
-      if(a.offeredSemA!==b.offeredSemA)return a.offeredSemA===true?-1:1;
+      const aOffered=A.offeredStatus(a), bOffered=A.offeredStatus(b);
+      if(aOffered!==bOffered){
+        if(aOffered===true)return -1;
+        if(!A.isB || bOffered===true)return 1;
+      }
       return (a.electiveRank||99)-(b.electiveRank||99) || a.code.localeCompare(b.code);
     });
   }
   function renderList(){
+    if(A.isB && viewMode==="semester" && !hasBOfferings){
+      list.innerHTML='<div class="empty-state">Semester B 开课清单尚未公布。可切换到「全部培养方案」浏览课程，实际开课以 SIS 为准。</div>';
+      return;
+    }
     const items=filteredCourses();
     list.innerHTML=items.length?items.map(c=>{
       const selected=!!selections[c.code];
-      const canAdd=!!c.planningEligible;
+      const canAdd=A.canPlan(c) && (!A.isB || A.offeredStatus(c)===true);
       const sections=c.sections||[];
       const multi=sections.length>1;
       const curId=selections[c.code]?.sectionId || A.defaultSection(c);
-      const sched=A.scheduleText(c,{sectionId:curId});
+      const sel={sectionId:curId};
+      const sched=A.scheduleText(c,sel);
+      const instructor=cardInstructor(c,sel);
+      const href=A.esc(A.courseUrl(c.code));
       const cs=ratingMap[c.code] || {count:0,ratingCount:0,avg:0};
       const ratingLine=cs.ratingCount?`<span class="rating-line" title="平均打分 / 评论数">★ ${(Math.round(cs.avg*10)/10).toFixed(1)} <small>(${cs.ratingCount})</small></span>`:"";
       const sectionPicker=multi?`<label class="section-picker card-section-picker">选择班级
@@ -67,13 +86,13 @@
           <div class="badges">${A.categoryBadge(c)}${A.offeredBadge(c)}</div>
           <span class="credits">${c.credits} CU${Number(c.credits)!==1?"s":""}</span>
         </div>
-        <a class="course-name" href="course.html?c=${encodeURIComponent(c.code)}">${A.esc(A.displayName(c))}</a>
+        <a class="course-name" href="${href}">${A.esc(A.displayName(c))}</a>
         <p class="course-schedule" data-role="schedule">${A.esc(sched)}</p>
-        ${c.instructor?`<p class="course-instructor">${A.esc(c.instructor)}</p>`:""}
+        <p class="course-instructor" ${instructor?"":"hidden"}>${A.esc(instructor)}</p>
         ${ratingLine?`<p class="course-rating">${ratingLine}</p>`:""}
         ${sectionPicker}
         <div class="card-actions">
-          <a class="text-link" href="course.html?c=${encodeURIComponent(c.code)}">详情 / 评论</a>
+          <a class="text-link" href="${href}">详情 / 评论</a>
           ${canAdd?`<button class="button ${selected?"button-quiet":"button-primary"} add-btn" data-code="${A.esc(c.code)}">${selected?"移除":"加入课表"}</button>`:
           `<button class="button button-disabled" disabled>仅课程库</button>`}
         </div>
@@ -85,8 +104,12 @@
         A.setCourse(code, sel.value); selections=A.getSelections(); renderAll();
       } else {
         const card=sel.closest(".course-card");
-        const sch=card?.querySelector("[data-role='schedule']");
-        if(sch) sch.textContent=A.scheduleText(A.courseByCode(code),{sectionId:sel.value});
+        const c=A.courseByCode(code), preview={sectionId:sel.value};
+        const sch=card.querySelector("[data-role='schedule']");
+        sch.textContent=A.scheduleText(c,preview);
+        const instructor=card.querySelector(".course-instructor");
+        instructor.textContent=cardInstructor(c,preview);
+        instructor.hidden=!instructor.textContent;
       }
     }));
     list.querySelectorAll(".add-btn").forEach(btn=>btn.addEventListener("click",()=>{
@@ -125,7 +148,7 @@
     }));
   }
   function renderStats(){
-    const s=A.selectionStats(selections), target=D.requirements.semATarget;
+    const s=A.selectionStats(selections);
     $("#core-credit").textContent=s.core;
     $("#elec-credit").textContent=s.elective;
     $("#ur-credit").textContent=s.counts.ur;
@@ -134,20 +157,27 @@
     if(selectedCountEl)selectedCountEl.textContent=s.counts.total;
     const tabCountEl=$("#selected-tab-count");
     if(tabCountEl)tabCountEl.textContent=s.counts.total;
-    const pct=Math.min(100,Math.round(s.total/target.total*100));
+    if(A.isB)return;
+    const pct=Math.min(100,Math.round(s.total/D.requirements.semATarget.total*100));
     $("#credit-progress").style.width=pct+"%";
     $("#credit-progress").setAttribute("aria-valuenow",String(pct));
   }
+  function missingConflictData(){
+    return A.isB && !Object.entries(selections).some(([code,sel])=>
+      A.selectedSection(A.courseByCode(code),sel)?.meetings?.some(m=>m.day && m.start && m.end));
+  }
+  const missingConflictText="暂无已选课程的时段数据，无法检查冲突";
   function renderRules(){
-    const checks=A.ruleChecks(selections);
-    $("#rule-checks").innerHTML=checks.map(x=>`<div class="check ${x.level}">
+    const checks=A.ruleChecks(selections), missing=missingConflictData();
+    const shownChecks=missing?checks.map(x=>x.title==="时间冲突"?{...x,level:"info",text:missingConflictText}:x):checks;
+    $("#rule-checks").innerHTML=shownChecks.map(x=>`<div class="check ${x.level}">
       <span class="check-icon">${x.level==="ok"?"✓":x.level==="danger"?"!":"•"}</span>
       <div><strong>${A.esc(x.title)}</strong><p>${A.esc(x.text)}</p></div>
     </div>`).join("");
     const conf=A.conflicts(selections);
     const status=$("#conflict-status");
-    status.textContent=conf.length?`${conf.length} 处冲突`:"暂无已知冲突";
-    status.className="conflict-status "+(conf.length?"has-conflict":"is-clear");
+    status.textContent=missing?missingConflictText:conf.length?`${conf.length} 处冲突`:"暂无已知冲突";
+    status.className=missing?"conflict-status":"conflict-status "+(conf.length?"has-conflict":"is-clear");
   }
   function timeToY(t){
     const start=8*60+30,end=21*60+20;
@@ -171,25 +201,41 @@
       const c=A.courseByCode(code); const sec=A.selectedSection(c,sel);
       if(!c || !sec)return;
       const color=palette[i%palette.length];
+      const slots=new Map();
       (sec.meetings||[]).forEach(m=>{
+        const key=`${m.day}/${m.start}/${m.end}`;
+        if(!slots.has(key)) slots.set(key,[]);
+        slots.get(key).push(m);
+      });
+      slots.forEach(([m,...otherMeetings])=>{
         const col=document.querySelector(`.day-col[data-day="${m.day}"]`); if(!col)return;
         const top=timeToY(m.start), bottom=timeToY(m.end);
         const block=document.createElement("a");
-        block.href=`course.html?c=${encodeURIComponent(code)}`;
+        block.href=A.courseUrl(code);
         block.className=`meeting ${color}`;
         block.style.top=top+"%";
         block.style.height=Math.max(3,bottom-top)+"%";
-        const instructorLine=c.instructor?`<span class="meet-instructor">${A.esc(c.instructor)}</span>`:"";
-        block.innerHTML=`<strong>${A.esc(c.zh)}</strong><span>${A.esc(code)} · ${A.esc(m.start)}–${A.esc(m.end)}</span><span>${A.esc(m.type||"Lecture")} · ${A.esc(m.room||"地点待定")}</span>${instructorLine}<small>${A.esc(m.weeks||"")}</small>`;
+        const instructor=A.instructorFor(c,sec,m);
+        const instructorLine=instructor?`<span class="meet-instructor">${A.esc(instructor)}</span>`:"";
+        const parts=[m,...otherMeetings];
+        const slotInfo=otherMeetings.length
+          ? `<span>${parts.map(part=>A.esc(part.type)).join(" / ")}</span>${instructorLine}<small>按日期轮换 · 点击查看教室和日期</small>`
+          : `<span>${A.esc(m.type||"Lecture")} · ${A.esc(m.room||"地点待定")}</span>${instructorLine}<small>${A.esc(m.weeks||"")}</small>`;
+        block.innerHTML=`<strong>${A.esc(c.zh)}</strong><span>${A.esc(code)} · ${A.esc(m.start)}–${A.esc(m.end)}</span>${slotInfo}`;
         col.appendChild(block);
       });
     });
     const pending=codes.map(A.courseByCode).filter(c=>c && !(A.selectedSection(c,selections[c.code])?.meetings||[]).length);
-    $("#unscheduled").innerHTML=pending.length?`<strong>未排定 / SIS 待确认：</strong> ${pending.map(c=>`<a href="course.html?c=${encodeURIComponent(c.code)}">${A.esc(A.displayName(c))}</a>`).join(" · ")}`:"";
+    $("#unscheduled").innerHTML=pending.length?`<strong>未排定 / SIS 待确认：</strong> ${pending.map(c=>`<a href="${A.esc(A.courseUrl(c.code))}">${A.esc(A.displayName(c))}</a>`).join(" · ")}`:"";
   }
   function renderRegistration(){
-    const state=A.registrationState(new Date());
     const box=$("#registration-state");
+    if(A.isB){
+      const {registrationNote,calendarUrl}=D.semesterB;
+      box.innerHTML=`<strong>Semester B 选课</strong><span>${A.esc(registrationNote)}</span><a class="text-link" href="${A.esc(calendarUrl)}" target="_blank" rel="noreferrer">查看 ARRO 校历</a>`;
+      return;
+    }
+    const state=A.registrationState(new Date());
     if(state.kind==="active"){
       box.innerHTML=`<span class="live-dot"></span><strong>${A.esc(state.period.label)}进行中</strong><span>至 ${A.esc(A.formatCNDate(state.period.end))}（GMT+8）</span>`;
     } else if(state.kind==="next"){
@@ -226,7 +272,7 @@
       const c=A.courseByCode(code); return `${A.displayName(c)} · ${c.credits} CUs · ${A.scheduleText(c,selections[code])}`;
     });
     const stats=A.selectionStats(selections);
-    const text=`香港城市大学（东莞）DS 2026/27 Sem A 选课规划\n${lines.join("\n")}\n总计：${stats.total} CUs`;
+    const text=`香港城市大学（东莞）DS ${A.semester.replace("Semester", "Sem")} 选课规划\n${lines.join("\n")}\n总计：${stats.total} CUs`;
     try{await navigator.clipboard.writeText(text);A.showToast("选课清单已复制");}
     catch(_){prompt("复制以下内容：",text);}
   });
@@ -259,16 +305,16 @@
       <div style="display:flex;justify-content:space-between;align-items:flex-end;border-bottom:4px solid #9e1230;padding-bottom:14px;margin-bottom:16px;">
         <div>
           <div style="font-size:13px;color:#6b7280;letter-spacing:.12em;font-weight:600;">香港城市大学（东莞） · 数据科学硕士 · MS DATA SCIENCE</div>
-          <h1 style="margin:7px 0 0;font-size:28px;font-weight:800;letter-spacing:.01em;">2026/27 Semester A 我的课表</h1>
+          <h1 style="margin:7px 0 0;font-size:28px;font-weight:800;letter-spacing:.01em;">${A.esc(A.semester)} 我的课表</h1>
         </div>
         <div style="text-align:right;font-size:12px;color:#6b7280;line-height:1.8;white-space:nowrap;">
           <div>核心 <b style="color:#1a1f28;">${stats.core}</b> CUs · 选修 <b style="color:#1a1f28;">${stats.elective}</b> CUs · 思政 <b style="color:#1a1f28;">${stats.counts.ur}</b> 门 · 总计 <b style="color:#1a1f28;">${stats.total}</b> CUs</div>
-          <div>${conf.length?`<span style="color:#9e1230;font-weight:700;">${conf.length} 处时间冲突</span>`:'<span style="color:#17674b;font-weight:700;">暂无已知冲突</span>'}</div>
+          <div>${missingConflictData()?A.esc(missingConflictText):conf.length?`<span style="color:#9e1230;font-weight:700;">${conf.length} 处时间冲突</span>`:'<span style="color:#17674b;font-weight:700;">暂无已知冲突</span>'}</div>
         </div>
       </div>
       <div id="pdf-timetable-slot" style="border:1px solid #cbd2d9;border-radius:10px;overflow:hidden;box-shadow:0 2px 10px rgba(20,30,50,.06);"></div>
       <div style="margin-top:14px;font-size:11px;color:#8a919b;line-height:1.6;display:flex;justify-content:space-between;align-items:center;">
-        <span>非官方辅助工具 · 最终以 SIS / ARRO / 任课教师通知为准 · 国庆周部分课程停课，以 SIS 班次日期为准。</span>
+        <span>非官方辅助工具 · 最终以 SIS / ARRO / 任课教师通知为准${A.isB?"。":" · 国庆周部分课程停课，以 SIS 班次日期为准。"}</span>
         <span style="flex:none;margin-left:24px;">导出时间：${stamp}（GMT+8）</span>
       </div>`;
 
@@ -289,7 +335,7 @@
       const imgW=canvas.width*ratio;
       const imgH=canvas.height*ratio;
       pdf.addImage(imgData,"PNG",(pageW-imgW)/2,(pageH-imgH)/2,imgW,imgH);
-      pdf.save("CityUDG-DS-SemA-Timetable.pdf");
+      pdf.save(`CityUDG-DS-Sem${A.term}-Timetable.pdf`);
       A.showToast("PDF 已导出");
     }catch(err){
       A.showToast("导出失败："+(err.message||"未知错误"));
@@ -300,11 +346,33 @@
   }
 
   async function init(){
+    document.title=`CityU DG DS 选课助手 · ${A.semester}`;
+    $("#active-semester").textContent=A.semester;
+    $("#timetable-term").textContent=`MY SEMESTER ${A.term}`;
+    $(".site-header .brand").href=A.plannerUrl;
+    $(".main-nav a.active").href=A.plannerUrl;
+    ["A","B"].forEach(term=>{
+      const link=$(`#term-${term.toLowerCase()}`);
+      const current=term===A.term;
+      link.classList.toggle("active",current);
+      if(current)link.setAttribute("aria-current","page");
+      else link.removeAttribute("aria-current");
+    });
+    if(A.isB){
+      document.querySelectorAll("[data-sem-a], #semester-a-target").forEach(el=>{el.hidden=true;});
+      $("[data-view='semester']").textContent="本学期已确认开课";
+      $(".site-footer span").textContent="非官方辅助工具；最终以 SIS / ARRO / 任课教师通知为准。";
+      renderRegistration();
+      renderAll();
+    }
     try{
       ratingMap=buildRatingMap(await S.listAllComments());
     }catch(_){ ratingMap={}; }
-    renderRegistration();
-    renderAll();
+    if(A.isB)renderList();
+    else {
+      renderRegistration();
+      renderAll();
+    }
   }
 
   init();
