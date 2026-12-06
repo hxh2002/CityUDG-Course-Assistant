@@ -8,6 +8,7 @@
   let day="all";
   let search="";
   let selections=A.getSelections();
+  const sectionPreviews=new Map();
   const S=window.SUPABASE;
   let ratingMap={};
   function buildRatingMap(list){
@@ -34,19 +35,27 @@
     const names=[...new Set((section?.meetings||[]).map(m=>A.instructorFor(c,section,m)).filter(Boolean))];
     return names.join(" / ") || A.instructorFor(c,section);
   }
+  function sectionMatchesDay(s,d){
+    return d==="all" || (d==="pending" ? !s.meetings?.length : s.meetings?.some(m=>m.day===d));
+  }
   function hasDay(c,d){
-    if(d==="all")return true;
-    if(d==="pending")return !c.sections?.length;
-    return (c.sections||[]).some(s=>(s.meetings||[]).some(m=>m.day===d));
+    return d==="all" || (c.sections?.length ? c.sections.some(s=>sectionMatchesDay(s,d)) : d==="pending");
+  }
+  function previewSection(c){
+    const sections=c.sections||[];
+    const preferred=sectionPreviews.get(c.code) || A.defaultSection(c);
+    return sections.find(s=>s.id===preferred && sectionMatchesDay(s,day))?.id ||
+      sections.find(s=>sectionMatchesDay(s,day))?.id || preferred;
   }
   function filteredCourses(){
     const q=search.toLowerCase().trim();
+    const codeQuery=q.replace(/\s+/g,"");
     return A.courses.filter(c=>{
       if(!isPlannerVisible(c))return false;
       if(category!=="all" && c.category!==category)return false;
       if(!hasDay(c,day))return false;
       const hay=`${c.zh} ${c.en} ${c.code}`.toLowerCase();
-      return !q || hay.includes(q);
+      return !q || hay.includes(q) || c.code.toLowerCase().includes(codeQuery);
     }).sort((a,b)=>{
       const order={core:0,elective:1,ur:2,grii:3};
       if((order[a.category]??9)!==(order[b.category]??9))return (order[a.category]??9)-(order[b.category]??9);
@@ -67,16 +76,16 @@
     list.innerHTML=items.length?items.map(c=>{
       const selected=!!selections[c.code];
       const canAdd=A.canPlan(c) && (!A.isB || A.offeredStatus(c)===true);
-      const sections=c.sections||[];
-      const multi=sections.length>1;
-      const curId=selections[c.code]?.sectionId || A.defaultSection(c);
+      const sections=(c.sections||[]).filter(s=>selected || sectionMatchesDay(s,day));
+      const showPicker=(c.sections||[]).length>1 && sections.length>0;
+      const curId=selected ? A.selectedSection(c,selections[c.code])?.id : previewSection(c);
       const sel={sectionId:curId};
       const sched=A.scheduleText(c,sel);
       const instructor=cardInstructor(c,sel);
       const href=A.esc(A.courseUrl(c.code));
       const cs=ratingMap[c.code] || {count:0,ratingCount:0,avg:0};
       const ratingLine=cs.ratingCount?`<span class="rating-line" title="平均打分 / 评论数">★ ${(Math.round(cs.avg*10)/10).toFixed(1)} <small>(${cs.ratingCount})</small></span>`:"";
-      const sectionPicker=multi?`<label class="section-picker card-section-picker">选择班级
+      const sectionPicker=showPicker?`<label class="section-picker card-section-picker">选择班级
         <select data-code="${A.esc(c.code)}" data-role="card-section">
           ${sections.map(s=>`<option value="${A.esc(s.id)}" ${s.id===curId?"selected":""}>${A.esc(s.label)}</option>`).join("")}
         </select>
@@ -103,6 +112,7 @@
       if(selections[code]){
         A.setCourse(code, sel.value); selections=A.getSelections(); renderAll();
       } else {
+        sectionPreviews.set(code,sel.value);
         const card=sel.closest(".course-card");
         const c=A.courseByCode(code), preview={sectionId:sel.value};
         const sch=card.querySelector("[data-role='schedule']");
@@ -119,7 +129,7 @@
       } else {
         const card=btn.closest(".course-card");
         const selEl=card?.querySelector("[data-role='card-section']");
-        A.setCourse(code, selEl?.value || undefined);
+        A.setCourse(code, selEl?.value || previewSection(A.courseByCode(code)));
       }
       selections=A.getSelections(); renderAll();
     }));
@@ -245,6 +255,7 @@
     }
   }
   function renderAll(){
+    $("#empty-plan").hidden=Object.keys(selections).length>0;
     renderList(); renderSelected(); renderStats(); renderRules(); renderTimetable();
   }
 
@@ -349,6 +360,8 @@
     document.title=`CityU DG DS 选课助手 · ${A.semester}`;
     $("#active-semester").textContent=A.semester;
     $("#timetable-term").textContent=`MY SEMESTER ${A.term}`;
+    $("#timetable-title").textContent=`Semester ${A.term} 我的课表`;
+    $("[data-guide-link]").href=`guide.html?term=${A.term}`;
     $(".site-header .brand").href=A.plannerUrl;
     $(".main-nav a.active").href=A.plannerUrl;
     ["A","B"].forEach(term=>{
@@ -361,19 +374,21 @@
     if(A.isB){
       document.querySelectorAll("[data-sem-a], #semester-a-target").forEach(el=>{el.hidden=true;});
       $("[data-view='semester']").textContent="本学期已确认开课";
-      $(".site-footer span").textContent="非官方辅助工具；最终以 SIS / ARRO / 任课教师通知为准。";
-      renderRegistration();
-      renderAll();
+    } else {
+      $(".site-footer span").textContent="Semester A 历史课表 · 非官方辅助工具；最终以 SIS / ARRO / 任课教师通知为准。";
     }
+    renderRegistration();
+    renderAll();
     try{
       ratingMap=buildRatingMap(await S.listAllComments());
+      renderList();
     }catch(_){ ratingMap={}; }
-    if(A.isB)renderList();
-    else {
-      renderRegistration();
-      renderAll();
-    }
   }
 
+  window.addEventListener("pageshow",event=>{
+    if(!event.persisted)return;
+    selections=A.getSelections();
+    renderAll();
+  });
   init();
 })();
