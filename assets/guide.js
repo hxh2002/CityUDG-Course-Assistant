@@ -3,6 +3,7 @@
   "use strict";
   const A=window.DSA,D=A.DATA,req=D.requirements,C=D.curriculum;
   const esc=A.esc;
+  document.querySelectorAll("[data-planner-link]").forEach(link=>link.href=A.plannerUrl);
   const courses=new Map(D.courses.map(c=>[c.code,c]));
   const courseLink=code=>`<a href="${esc(A.courseUrl(code))}">${esc(code)}</a>`;
   const list=items=>`<ul class="guide-list">${items.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;

@@ -13,7 +13,7 @@
   </a>
   <nav class="main-nav">
     <a class="active" href="index.html">排课台</a>
-    <a class="" href="guide.html">培养方案</a>
+    <a href="guide.html" data-guide-link>培养方案</a>
     <a class="nav-github" href="https://github.com/hxh2002/CityUDG-Course-Assistant" target="_blank" rel="noreferrer">★ GitHub</a>
   </nav>
 </header>
@@ -76,7 +76,7 @@
     <div class="timetable-panel">
       <div class="toolbar">
         <div>
-          <span class="eyebrow" id="timetable-term">MY SEMESTER B</span><h2>我的课表</h2>
+          <span class="eyebrow" id="timetable-term">MY SEMESTER B</span><h2 id="timetable-title">Semester B 我的课表</h2>
           <div class="credit-summary">
             <span>核心 <strong id="core-credit">0</strong><span data-sem-a>/9</span></span>
             <span>选修 <strong id="elec-credit">0</strong><span data-sem-a>/6</span></span>
@@ -108,6 +108,7 @@
           <div id="day-columns" class="day-columns"></div>
         </div>
       </div>
+      <p id="empty-plan" class="muted-note">当前学期还未选课。点击课程卡片的「加入课表」开始排课。</p>
       <div id="unscheduled" class="unscheduled"></div>
       <div id="rule-checks" class="rules-panel"></div>
       <p class="muted-note" data-sem-a>提示：数据科学优化（DSC6011）与动态规划与强化学习（DSC6007）在 Week 1 因开学典礼临时调整至周六（分别为上午、下午），Week 2–13 恢复周三正常时段。</p>

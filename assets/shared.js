@@ -3,8 +3,7 @@
   "use strict";
   const DATA = window.DS_ASSISTANT_DATA;
   const params = new URLSearchParams(window.location.search);
-  const term = params.get("term") === "B" ? "B" : params.get("term") === "A" ? "A" :
-    window.location.pathname.endsWith("course.html") ? "A" : "B";
+  const term = params.get("term") === "A" ? "A" : "B";
   const isB = term === "B";
   const semester = `2026/27 Semester ${term}`;
   const STORAGE_KEY = isB ? "cityudg-ds-planner-2026-27-B" : "cityudg-ds-planner-v1";
@@ -58,7 +57,8 @@
   }
   function selectedSection(c, sel) {
     if (!c || !c.sections || !c.sections.length) return null;
-    return c.sections.find(s => s.id === sel?.sectionId) || c.sections[0];
+    const id = sel?.sectionId;
+    return c.sections.find(s => s.id === id) || c.sections.find(s => s.id === defaultSection(c));
   }
   function setCourse(code, sectionId) {
     const c = courseByCode(code);
