@@ -4,10 +4,10 @@
 
 ## 🚀 一键启动
 
-| 入口 | 地址 |
-|---|---|
-| **在线访问** | <https://hxh2002.github.io/CityUDG-Course-Assistant/> |
-| **本地运行** | 直接双击打开 `index.html` 即可（无需安装依赖） |
+| 入口               | 地址                                                                                                      |
+| ------------------ | --------------------------------------------------------------------------------------------------------- |
+| **在线访问** | [https://hxh2002.github.io/CityUDG-Course-Assistant/](https://hxh2002.github.io/CityUDG-Course-Assistant/) |
+| **本地运行** | 直接双击打开 `index.html` 即可（无需安装依赖）                                                          |
 
 ![Deploy](https://github.com/hxh2002/CityUDG-Course-Assistant/actions/workflows/pages.yml/badge.svg)
 
