@@ -31,3 +31,9 @@
 ## 免责声明
 
 非官方辅助工具，最终以 SIS、ARRO、Course Catalogue 及任课教师最新通知为准。
+
+## 许可证与适用范围
+
+根目录 [LICENSE](LICENSE) 采用 MIT + NO CLAUDE License（MITNC-1.0，SPDX 标识 `LicenseRef-MITNC-1.0`）。该协议仅适用于 Xinheng Huang（`hxh2002`）本人原创的代码、文档与材料。
+
+仓库内引用或整理的第三方内容，包括学校发布的课程信息、课表、培养方案、校徽或标识等，仍归原权利人所有，各自适用其原有协议与版权归属，不因根目录 LICENSE 而改变。
